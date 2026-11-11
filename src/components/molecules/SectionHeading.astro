@@ -1,0 +1,15 @@
+---
+import Eyebrow from '../atoms/Eyebrow.astro';
+interface Props { eyebrow: string; title: string; description?: string; inverse?: boolean }
+const { eyebrow, title, description, inverse = false } = Astro.props;
+---
+<header class:list={['heading', { inverse }]}>
+  <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>
+  <h2>{title}</h2>
+  {description && <p>{description}</p>}
+</header>
+<style>
+.heading { display: flex; flex-direction: column; gap: var(--heading-gap, 16px); }
+.inverse h2, .inverse > p { color: var(--color-white); }
+@media (max-width: 599px) { .heading > p { font-size: 14px; } }
+</style>

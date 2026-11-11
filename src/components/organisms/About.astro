@@ -1,0 +1,19 @@
+---
+import SectionHeading from '../molecules/SectionHeading.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+const { about } = content;
+---
+<section id="nosotros" class="shell section about" aria-label={about.eyebrow}>
+  <SectionHeading {...about} />
+  <ul>{about.items.map(item => <li><Icon name={item.icon} /><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ul>
+</section>
+<style>
+.about { --heading-gap: 20px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+ul { padding: 32px; border-radius: var(--radius-card); background: var(--color-canvas); display: flex; flex-direction: column; gap: 24px; }
+li { display: flex; align-items: flex-start; gap: 16px; }
+h3 { font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 19px; margin-bottom: 6px; }
+li p { font-size: 14px; }
+@media (max-width: 1199px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 599px) { ul { padding: 24px; } }
+</style>

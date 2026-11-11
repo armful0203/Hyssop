@@ -1,0 +1,21 @@
+---
+import SectionHeading from '../molecules/SectionHeading.astro';
+import ServiceCard from '../molecules/ServiceCard.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+const { services } = content;
+---
+<section id="servicios" class="services" aria-label={services.eyebrow}>
+  <div class="shell section inner">
+    <SectionHeading {...services} />
+    <div class="catalogue">{services.items.map(service => <ServiceCard service={service} />)}</div>
+    <p class="note"><Icon name="sliders-horizontal" /><span>{services.note}</span></p>
+  </div>
+</section>
+<style>
+.services { background: var(--color-canvas); }
+.inner { display: flex; flex-direction: column; gap: 36px; }
+.catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.note { display: flex; align-items: center; gap: 12px; padding: 20px; border: 1px solid var(--color-border); border-radius: 12px; font-size: 14px; }
+@media (max-width: 599px) { .catalogue { grid-template-columns: 1fr; } .note { align-items: flex-start; } }
+</style>

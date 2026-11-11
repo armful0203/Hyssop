@@ -1,0 +1,9 @@
+---
+interface Props { accent?: boolean }
+const { accent = false } = Astro.props;
+---
+<span class:list={['badge', { accent }]}><slot /></span>
+<style>
+.badge { display: inline-block; padding: 6px 10px; border-radius: 100px; color: var(--color-deep); background: var(--color-soft); font-size: 12px; font-weight: 600; line-height: 15px; }
+.accent { background: var(--color-accent); }
+</style>

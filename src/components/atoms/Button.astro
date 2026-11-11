@@ -1,0 +1,14 @@
+---
+interface Props { href?: string; variant?: 'primary' | 'outline' | 'text'; small?: boolean; type?: 'button' | 'submit'; disabled?: boolean; service?: string }
+const { href, variant = 'primary', small = false, type = 'button', disabled = false, service } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : type} disabled={href ? undefined : disabled} class:list={['button', variant, { small }]} data-quote-service={service}><slot /></Tag>
+<style>
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-deep); text-align: center; font-size: 16px; font-weight: 600; line-height: 1.4; transition: background-color .16s ease, box-shadow .16s ease; }
+  .button:hover { box-shadow: 0 0 0 2px var(--color-primary); }
+  .outline { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+  .text { background: transparent; color: var(--color-primary); padding-inline: 0; }
+  .small { font-size: 14px; min-height: 44px; }
+  .button:disabled { opacity: .65; box-shadow: none; }
+</style>

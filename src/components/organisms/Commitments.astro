@@ -1,0 +1,16 @@
+---
+import SectionHeading from '../molecules/SectionHeading.astro';
+import CommitmentCard from '../molecules/CommitmentCard.astro';
+import { content } from '../../data/content';
+const { why } = content;
+---
+<section class="shell section commitments" aria-label={why.eyebrow}>
+  <SectionHeading {...why} />
+  <ul>{why.items.map(item => <CommitmentCard {...item} />)}</ul>
+</section>
+<style>
+.commitments { display: flex; flex-direction: column; gap: 36px; }
+ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1199px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { ul { grid-template-columns: 1fr; gap: 16px; } }
+</style>

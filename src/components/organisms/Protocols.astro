@@ -1,0 +1,26 @@
+---
+import SectionHeading from '../molecules/SectionHeading.astro';
+import Badge from '../atoms/Badge.astro';
+import { content } from '../../data/content';
+const { protocol } = content;
+---
+<section id="protocolos" class="protocols" aria-label={protocol.eyebrow}>
+  <div class="shell section inner">
+    <div class="intro"><SectionHeading eyebrow={protocol.eyebrow} title={protocol.title} inverse /><div class="description"><p>{protocol.description}</p><Badge accent>{protocol.badge}</Badge></div></div>
+    <ol>{protocol.steps.map(step => <li><div class="sequence"><span>{step.number}</span></div><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+.protocols { background: var(--color-deep); color: white; }
+.inner { display: flex; flex-direction: column; gap: 40px; }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.description { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+li { display: flex; flex-direction: column; gap: 16px; }
+.sequence { display: flex; align-items: center; gap: 16px; color: var(--color-accent); font: 600 28px/normal var(--font-heading); }
+.sequence::after { content: ''; flex: 1; height: 1px; background: var(--color-accent); opacity: .3; }
+h3 { font-weight: 600; color: white; }
+li p { font-size: 14px; }
+@media (max-width: 1199px) { .intro { grid-template-columns: 1fr; } ol { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { ol { gap: 28px; } .description > p { font-size: 14px; } }
+</style>

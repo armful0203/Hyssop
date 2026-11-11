@@ -1,0 +1,32 @@
+---
+import Brand from '../atoms/Brand.astro';
+import { content } from '../../data/content';
+import { settings } from '../../data/settings';
+const { footer, brand, services } = content;
+---
+<footer>
+  <div class="shell inner">
+    <div class="columns">
+      <div class="brand-column"><Brand inverse /><p>{brand.purpose}</p></div>
+      <nav aria-label="Servicios"><h2>{footer.serviceTitle}</h2><ul>{footer.serviceLinks.map((label, index) => <li><a href={`#${services.items[index].id}`}>{label}</a></li>)}</ul></nav>
+      <nav aria-label="Empresa"><h2>{footer.companyTitle}</h2><ul>{footer.companyLinks.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul></nav>
+      <div><h2>{footer.informationTitle}</h2><ul><li class="empty">{settings.coverage}</li><li class="empty">{settings.location}</li><li>{settings.legalUrl ? <a href={settings.legalUrl}>{footer.legalLabel}</a> : <span>{footer.legalLabel}</span>}</li><li>{settings.privacyUrl ? <a href={settings.privacyUrl}>{footer.privacyLabel}</a> : <span>{footer.privacyLabel}</span>}</li></ul></div>
+    </div>
+    <div class="legal"><p>{brand.copyright}</p></div>
+  </div>
+</footer>
+<style>
+footer { background: var(--color-deep); color: white; }
+.inner { display: flex; flex-direction: column; gap: 40px; padding-block: 64px 32px; }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.brand-column { display: flex; flex-direction: column; gap: 24px; }
+.columns p, li { font-size: 14px; line-height: 21px; }
+h2 { font-family: var(--font-body); color: var(--color-accent); font-size: 16px; line-height: 19px; font-weight: 700; letter-spacing: 0; margin-bottom: 16px; }
+ul { display: flex; flex-direction: column; gap: 16px; }
+.empty { min-height: 21px; }
+.legal { padding-top: 40px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 12px; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:global(footer a:focus-visible) { outline-color: var(--color-accent); }
+@media (max-width: 1199px) { .inner { padding-top: 48px; } .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (max-width: 599px) { .columns { grid-template-columns: 1fr; gap: 32px; } }
+</style>

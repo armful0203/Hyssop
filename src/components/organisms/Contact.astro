@@ -1,0 +1,53 @@
+---
+import SectionHeading from '../molecules/SectionHeading.astro';
+import QuoteForm from './QuoteForm.astro';
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+import { settings } from '../../data/settings';
+const { contact } = content;
+const channels = [
+  { icon: 'phone', label: contact.phoneLabel, value: settings.phone, href: settings.phone ? `tel:${settings.phone.replace(/[^+\d]/g, '')}` : '' },
+  { icon: 'mail', label: contact.emailLabel, value: settings.email, href: settings.email ? `mailto:${settings.email}` : '' },
+  { icon: 'calendar-days', label: contact.hoursLabel, value: settings.hours, href: '' }
+];
+---
+<section id="contacto" class="contact" aria-label={contact.eyebrow}>
+  <div class="shell section inner">
+    <SectionHeading {...contact} />
+    <div class="columns">
+      <QuoteForm />
+      <aside aria-label="Contacto directo">
+        <div class="direct">
+          <div class="direct-intro"><h3>{contact.directTitle}</h3><p class="empty-intro" aria-hidden="true"></p></div>
+          {channels.map(channel => <div class="channel"><Icon name={channel.icon} size={20} /><div><h4>{channel.label}</h4><p class="value">{channel.href ? <a href={channel.href}>{channel.value}</a> : channel.value}</p></div></div>)}
+          {settings.whatsapp ? <Button href={settings.whatsapp}>{contact.whatsappLabel}</Button> : <Button disabled>{contact.whatsappLabel}</Button>}
+          <p class="empty-channel" aria-hidden="true"></p>
+        </div>
+        <div class="coverage"><Icon name="map-pin" /><div><h4>{contact.coverageTitle}</h4><p>{settings.coverage}</p></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+<style>
+.contact { background: var(--color-canvas); }
+.inner { display: flex; flex-direction: column; gap: 36px; }
+.columns { display: grid; grid-template-columns: minmax(0, 2.048fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.direct { display: flex; flex-direction: column; gap: 28px; padding: 32px; border-radius: var(--radius-card); background: var(--color-deep); color: white; }
+.direct-intro { display: flex; flex-direction: column; gap: 12px; }
+.direct h3 { color: white; font-size: 24px; font-weight: 700; line-height: 1.16; letter-spacing: -.8px; }
+.empty-intro { min-height: 42px; }
+.channel { display: flex; align-items: flex-start; gap: 12px; }
+.channel > div { flex: 1; min-width: 0; }
+h4 { font: 600 14px/17px var(--font-body); margin: 0 0 6px; }
+.value { min-height: 21px; font-size: 14px; overflow-wrap: anywhere; }
+.direct a:focus-visible { outline-color: var(--color-accent); }
+.empty-channel { min-height: 18px; }
+.coverage { display: flex; align-items: flex-start; gap: 12px; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.coverage > div { flex: 1; }
+.coverage h4 { font-size: 16px; line-height: 19px; margin-bottom: 8px; color: var(--color-deep); }
+.coverage p { min-height: 42px; font-size: 14px; }
+@media (max-width: 1199px) { .columns { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 599px) { .direct { padding: 24px; } }
+</style>

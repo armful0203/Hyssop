@@ -1,0 +1,10 @@
+---
+import { icons } from '../../data/icons';
+interface Props { name: string; size?: number }
+const { name, size = 24 } = Astro.props;
+const icon = icons[name];
+---
+{icon && <img class="icon" src={icon.src} width={icon.width} height={icon.height} style={`--icon-size: ${size}px`} alt="" aria-hidden="true" />}
+<style>
+.icon { flex: 0 0 auto; width: var(--icon-size); height: auto; }
+</style>

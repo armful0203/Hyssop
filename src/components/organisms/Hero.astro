@@ -1,0 +1,57 @@
+---
+import Eyebrow from '../atoms/Eyebrow.astro';
+import Button from '../atoms/Button.astro';
+import Badge from '../atoms/Badge.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+import { settings } from '../../data/settings';
+const { hero, summary } = content;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero-inner">
+    <div class="copy">
+      <Eyebrow>{hero.eyebrow}</Eyebrow>
+      <h1 id="hero-title">{hero.title}</h1>
+      <p class="description">{hero.description}</p>
+      <div class="actions"><Button href="#contacto">{hero.primary}</Button><Button href="#servicios" variant="outline">{hero.secondary}</Button></div>
+      <div class="badges">{hero.badges.map(badge => <Badge>{badge}</Badge>)}</div>
+    </div>
+    <figure>
+      <div class="media" aria-hidden={!settings.heroImage ? 'true' : undefined}>
+        {settings.heroImage && <img src={settings.heroImage} alt={settings.heroImageAlt} width="630" height="354" fetchpriority="high" />}
+      </div>
+      <figcaption>{hero.caption}</figcaption>
+    </figure>
+  </div>
+  <div class="summary"><ul class="shell summary-inner">{summary.map(item => <li><Icon name={item.icon} /><div><h2>{item.title}</h2><p>{item.description}</p></div></li>)}</ul></div>
+</section>
+<style>
+.hero { background: var(--color-canvas); }
+.hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 20px; padding-block: 64px; }
+.copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+h1 { font-size: 56px; }
+.actions { display: flex; align-items: center; gap: 12px; width: 100%; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; }
+.media { aspect-ratio: 16 / 9; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-soft); overflow: hidden; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+figcaption::before { content: ''; width: 6px; height: 6px; flex-shrink: 0; background: var(--color-primary); border-radius: 3px; }
+.summary { background: var(--color-deep); color: white; }
+.summary-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 24px; }
+li { display: flex; align-items: center; gap: 14px; }
+.summary h2 { color: white; font: 600 14px/normal var(--font-body); letter-spacing: 0; margin-bottom: 4px; }
+.summary p { font-size: 12px; }
+@media (max-width: 1199px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  h1 { font-size: 48px; }
+  .summary-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  .hero-inner { padding-block: 40px; gap: 32px; }
+  h1 { font-size: 34px; }
+  .description { font-size: 14px; }
+  .actions { gap: 16px; align-items: stretch; display: grid; grid-template-columns: 1fr 1fr; }
+  .summary-inner { gap: 20px; }
+}
+</style>

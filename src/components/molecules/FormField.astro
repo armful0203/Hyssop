@@ -1,0 +1,23 @@
+---
+import type { Choice } from '../../data/settings';
+interface Props { field: { name: string; label: string; placeholder: string; type: 'text' | 'email' | 'tel' | 'select'; required: boolean; autocomplete: string }; options?: readonly Choice[] }
+const { field, options = [] } = Astro.props;
+---
+<div class="field">
+  <label for={field.name}>{field.label}</label>
+  {field.type === 'select' ?
+    <select id={field.name} name={field.name} required={field.required} disabled={options.length === 0}>
+      <option value="" selected disabled>{field.placeholder}</option>
+      {options.map(option => <option value={option.value}>{option.label}</option>)}
+    </select> :
+    <input id={field.name} name={field.name} type={field.type} placeholder={field.placeholder} required={field.required} autocomplete={field.autocomplete} maxlength="200" />
+  }
+</div>
+<style>
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+label { font-size: 14px; font-weight: 600; line-height: 20px; color: var(--color-label); }
+input, select { width: 100%; height: 50px; border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 14px; background: var(--color-white); color: var(--color-label); font-size: 14px; line-height: 20px; }
+input::placeholder, select:has(option:checked[value=""]) { color: var(--color-text); opacity: 1; }
+select { appearance: none; padding-right: 40px; background: var(--color-white) url('/icons/chevron-down.svg') right 14px center / 18px auto no-repeat; }
+select:disabled { opacity: 1; color: var(--color-text); }
+</style>

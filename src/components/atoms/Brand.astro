@@ -1,0 +1,21 @@
+---
+import { content } from '../../data/content';
+import { settings } from '../../data/settings';
+interface Props { inverse?: boolean; compact?: boolean }
+const { inverse = false, compact = false } = Astro.props;
+---
+<a href="#inicio" class:list={['brand', { inverse, compact }]} aria-label="HYSSOP · Inicio">
+  {settings.logo ? <img src={settings.logo} alt={settings.logoAlt} width="250" height="50" /> : <>
+    <span class="name">{content.brand.name}</span>
+    <span class="tagline">{content.brand.tagline}</span>
+  </>}
+</a>
+<style>
+  .brand { display: flex; flex-direction: column; gap: 4px; color: var(--color-primary); flex-shrink: 0; }
+  .name { font-family: var(--font-heading); font-size: 30px; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+  .tagline { width: 250px; font-size: 12px; font-weight: 500; line-height: 1.3; letter-spacing: .1px; }
+  .inverse { color: var(--color-white); }
+  .compact .name { font-size: 24px; }
+  .compact .tagline { width: 232px; }
+  @media (max-width: 1199px) { .brand:not(.inverse):not(.compact) .name { font-size: 25px; } .brand:not(.inverse):not(.compact) .tagline { width: 210px; } }
+</style>

@@ -1,0 +1,47 @@
+---
+import FormField from '../molecules/FormField.astro';
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+import { settings, type Choice } from '../../data/settings';
+const { contact, services } = content;
+const serviceOptions: Choice[] = services.items.map(service => ({ value: service.title, label: service.title }));
+const choices: Record<string, Choice[]> = { service: serviceOptions, frequency: settings.frequencyOptions, size: settings.sizeOptions };
+const ready = Boolean(settings.quoteEndpoint && settings.privacyUrl && settings.frequencyOptions.length && settings.sizeOptions.length);
+---
+<form id="quote-form" data-endpoint={ready ? settings.quoteEndpoint : ''} aria-labelledby="form-title">
+  <div class="instructions"><h3 id="form-title">{contact.formTitle}</h3><p>{contact.instructions}</p></div>
+  <div class="fields">{contact.fields.map(field => <FormField field={field} options={choices[field.name]} />)}</div>
+  <div class="message"><label for="message">{contact.messageLabel}</label><textarea id="message" name="message" placeholder={contact.messagePlaceholder} rows="4" maxlength="5000"></textarea></div>
+  <label class="consent" for="consent">
+    <input id="consent" name="consent" type="checkbox" required />
+    <span>He leído la {settings.privacyUrl ? <a href={settings.privacyUrl}>Política de privacidad</a> : 'Política de privacidad'} y acepto el tratamiento de mis datos para gestionar esta solicitud. *</span>
+  </label>
+  <div class="submit"><Button type="submit" disabled={!ready}>{contact.submit}</Button></div>
+  <p class="response"><Icon name="clock-3" size={18} /><span>{contact.response}</span></p>
+  <p class="status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+</form>
+<script>import '../../scripts/quote-form';</script>
+<style>
+form { display: flex; flex-direction: column; gap: 24px; padding: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-white); }
+.instructions { display: flex; flex-direction: column; gap: 8px; }
+h3 { font-size: 24px; font-weight: 700; line-height: 1.16; letter-spacing: -.8px; }
+.instructions p { font-size: 14px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.message { display: flex; flex-direction: column; gap: 8px; }
+.message label { font-size: 14px; font-weight: 600; line-height: 20px; color: var(--color-label); }
+textarea { width: 100%; height: 112px; min-height: 112px; resize: vertical; border: 1px solid var(--color-border); border-radius: 8px; padding: 14px; background: white; color: var(--color-label); font-size: 14px; line-height: 20px; }
+textarea::placeholder { color: var(--color-text); opacity: 1; }
+.consent { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; }
+.consent input { appearance: none; width: 18px; height: 18px; flex-shrink: 0; margin: 0; border: 1px solid var(--color-border); border-radius: 4px; background: white; }
+.consent input:checked { background: var(--color-accent) url('/icons/check.svg') center / 14px no-repeat; border-color: var(--color-primary); }
+.consent a { text-decoration: underline; text-underline-offset: 2px; }
+.response { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-primary); }
+.status { padding: 12px; border-radius: 8px; background: var(--color-soft); color: var(--color-deep); font-size: 14px; }
+.status[data-state='error'] { color: var(--color-error); }
+@media (max-width: 599px) {
+  form { padding: 20px; }
+  .fields { grid-template-columns: 1fr; }
+  .submit { display: grid; }
+}
+</style>

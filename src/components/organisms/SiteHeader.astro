@@ -1,0 +1,59 @@
+---
+import Brand from '../atoms/Brand.astro';
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import { content } from '../../data/content';
+import { settings } from '../../data/settings';
+---
+<header class="header" id="inicio">
+  <div class="shell header-inner">
+    <Brand />
+    <nav aria-label="Navegación principal" class="desktop-nav">
+      {content.navigation.map((link, index) => <a href={link.href} aria-current={index === 0 ? 'location' : undefined}>{link.label}</a>)}
+    </nav>
+    <div class="desktop-cta"><Button href="#contacto" small>Cotizar Servicio</Button></div>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><Icon name="menu" /></button>
+  </div>
+</header>
+<dialog id="mobile-menu" aria-label="Menú de navegación">
+  <div class="drawer">
+    <div>
+      <div class="drawer-heading"><span class="drawer-brand">{content.brand.name}</span><button type="button" class="close" aria-label="Cerrar menú"><Icon name="x" size={20} /></button></div>
+      <p class="drawer-tagline">{content.brand.tagline}</p>
+      <nav aria-label="Navegación móvil">
+        {content.navigation.map((link, index) => <a href={link.href} aria-current={index === 0 ? 'location' : undefined}>{link.label}</a>)}
+      </nav>
+    </div>
+    <div class="drawer-bottom">
+      <Button href="#contacto">Cotizar Servicio</Button>
+      {settings.privacyUrl ? <a class="privacy" href={settings.privacyUrl}>{content.footer.privacyLabel}</a> : <span class="privacy">{content.footer.privacyLabel}</span>}
+    </div>
+  </div>
+</dialog>
+<script>import '../../scripts/navigation';</script>
+<style>
+.header { background: var(--color-white); box-shadow: inset 0 -1px var(--color-border); }
+.header-inner { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
+.desktop-nav { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--color-primary); font-weight: 500; }
+.desktop-nav a { min-height: 44px; display: flex; align-items: center; position: relative; }
+.desktop-nav a[aria-current] { font-weight: 700; }
+.desktop-nav a[aria-current]::after { content: ''; position: absolute; bottom: 3px; left: 0; width: 18px; height: 2px; background: var(--color-accent); }
+.desktop-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu-toggle { display: none; }
+.menu-toggle, .close { align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-border); border-radius: 8px; background: transparent; }
+dialog { padding: 0; margin: 0; border: 0; width: 280px; max-width: calc(100vw - 32px); height: 100dvh; max-height: 100dvh; background: white; color: var(--color-primary); }
+dialog::backdrop { background: rgb(19 78 81 / .55); }
+.drawer { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 100%; padding: 24px; }
+.drawer-heading { display: flex; justify-content: space-between; align-items: center; }
+.drawer-brand { font: 800 25px/30px var(--font-heading); letter-spacing: 1.5px; }
+.close { display: flex; width: 40px; height: 40px; }
+.drawer-tagline { font-size: 12px; margin-top: 12px; }
+.drawer nav { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.drawer nav a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 14px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.drawer nav a[aria-current] { background: var(--color-soft); font-weight: 700; }
+.drawer nav a[aria-current]::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+.drawer nav a:hover { background: var(--color-soft); }
+.drawer-bottom { display: flex; flex-direction: column; gap: 24px; }
+.privacy { font-size: 12px; color: var(--color-text); }
+@media (max-width: 1199px) { .header-inner { min-height: 96px; } .desktop-nav, .desktop-cta { display: none; } .menu-toggle { display: flex; } }
+</style>
