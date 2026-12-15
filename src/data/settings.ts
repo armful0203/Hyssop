@@ -15,6 +15,17 @@ export const settings = {
   logo: '',
   logoAlt: 'HYSSOP',
   quoteEndpoint: import.meta.env.PUBLIC_QUOTE_ENDPOINT?.trim() ?? '',
-  frequencyOptions: [] as Choice[],
-  sizeOptions: [] as Choice[],
+  frequencyOptions: [
+    { value: 'Una sola vez', label: 'Una sola vez' },
+    { value: 'Semanal', label: 'Semanal' },
+    { value: 'Quincenal', label: 'Quincenal' },
+    { value: 'Mensual', label: 'Mensual' },
+    { value: 'Por definir', label: 'Por definir' },
+  ] satisfies Choice[],
+  sizeOptions: [
+    { value: 'Hasta 100 m²', label: 'Hasta 100 m²' },
+    { value: 'Más de 100 y hasta 300 m²', label: 'Más de 100 y hasta 300 m²' },
+    { value: 'Más de 300 m²', label: 'Más de 300 m²' },
+    { value: 'Por definir', label: 'Por definir' },
+  ] satisfies Choice[],
 };
