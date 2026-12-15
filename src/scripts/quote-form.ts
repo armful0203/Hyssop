@@ -54,4 +54,5 @@ if (form) {
       form.removeAttribute('aria-busy');
     }
   });
+  if (submit && endpoint) submit.disabled = false;
 }

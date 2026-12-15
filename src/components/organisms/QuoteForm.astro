@@ -9,7 +9,7 @@ const serviceOptions: Choice[] = services.items.map(service => ({ value: service
 const choices: Record<string, Choice[]> = { service: serviceOptions, frequency: settings.frequencyOptions, size: settings.sizeOptions };
 const ready = Boolean(settings.quoteEndpoint && settings.privacyUrl && settings.frequencyOptions.length && settings.sizeOptions.length);
 ---
-<form id="quote-form" data-endpoint={ready ? settings.quoteEndpoint : ''} aria-labelledby="form-title">
+<form id="quote-form" method="post" data-endpoint={ready ? settings.quoteEndpoint : ''} aria-labelledby="form-title">
   <div class="instructions"><h3 id="form-title">{contact.formTitle}</h3><p>{contact.instructions}</p></div>
   <div class="fields">{contact.fields.map(field => <FormField field={field} options={choices[field.name]} />)}</div>
   <div class="message"><label for="message">{contact.messageLabel}</label><textarea id="message" name="message" placeholder={contact.messagePlaceholder} rows="4" maxlength="5000"></textarea></div>
@@ -17,7 +17,7 @@ const ready = Boolean(settings.quoteEndpoint && settings.privacyUrl && settings.
     <input id="consent" name="consent" type="checkbox" required />
     <span>He leído la {settings.privacyUrl ? <a href={settings.privacyUrl}>Política de privacidad</a> : 'Política de privacidad'} y acepto el tratamiento de mis datos para gestionar esta solicitud. *</span>
   </label>
-  <div class="submit"><Button type="submit" disabled={!ready}>{contact.submit}</Button></div>
+  <div class="submit"><Button type="submit" disabled>{contact.submit}</Button></div>
   <p class="response"><Icon name="clock-3" size={18} /><span>{contact.response}</span></p>
   <p class="status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 </form>

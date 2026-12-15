@@ -5,7 +5,7 @@ export const settings = {
   phone: '',
   email: '',
   hours: '',
-  whatsapp: '',
+  whatsapp: `https://wa.me/593998199022?text=${encodeURIComponent('Hola, me gustaría cotizar un servicio de limpieza con HYSSOP.')}`,
   coverage: '',
   location: '',
   privacyUrl: '',
