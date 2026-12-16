@@ -3,6 +3,7 @@ if (form) {
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const status = form.querySelector<HTMLElement>('.status');
   const endpoint = form.dataset.endpoint ?? '';
+  const challenge = form.querySelector<HTMLElement>('.cf-turnstile');
   let sending = false;
 
   document.querySelectorAll<HTMLAnchorElement>('[data-quote-service]').forEach(link => {
@@ -24,13 +25,17 @@ if (form) {
     if (sending || !submit) return;
     if (!endpoint) return;
     if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (challenge && !data['cf-turnstile-response']) {
+      showStatus('error', 'Completa la verificación de seguridad para enviar tu solicitud.');
+      return;
+    }
     sending = true;
     submit.disabled = true;
     const originalLabel = submit.textContent;
     submit.textContent = 'Enviando…';
     form.setAttribute('aria-busy', 'true');
     showStatus('sending', 'Enviando tu solicitud…');
-    const data = Object.fromEntries(new FormData(form).entries());
     const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'));
     const enabledControls = controls.filter(control => !control.disabled);
     enabledControls.forEach(control => { control.disabled = true; });
@@ -41,6 +46,14 @@ if (form) {
         body: JSON.stringify(data),
         signal: AbortSignal.timeout(20000),
       });
+      if (response.status === 429) {
+        showStatus('error', 'Se han realizado demasiados intentos. Espera unos minutos y vuelve a intentar.');
+        return;
+      }
+      if (response.status === 403) {
+        showStatus('error', 'Completa de nuevo la verificación de seguridad e inténtalo otra vez.');
+        return;
+      }
       if (!response.ok) throw new Error('HTTP ' + response.status);
       form.reset();
       showStatus('success', 'Tu solicitud se ha enviado correctamente.');
@@ -52,6 +65,7 @@ if (form) {
       submit.disabled = false;
       submit.textContent = originalLabel;
       form.removeAttribute('aria-busy');
+      if (challenge) (window as Window & { turnstile?: { reset: (widget: HTMLElement) => void } }).turnstile?.reset(challenge);
     }
   });
   if (submit && endpoint) submit.disabled = false;

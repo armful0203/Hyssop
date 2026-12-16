@@ -20,7 +20,7 @@ function setup(endpoint = '/test-only') {
   const form = {
     dataset: { endpoint },
     elements: { namedItem: () => null },
-    querySelector: selector => selector === '.status' ? status : submit,
+    querySelector: selector => ({ '.status': status, 'button[type="submit"]': submit })[selector] ?? null,
     querySelectorAll: () => [input],
     addEventListener: (_, fn) => { handler = fn; },
     reportValidity: () => true,

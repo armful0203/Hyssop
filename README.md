@@ -58,18 +58,14 @@ El espacio visual del hero conserva la proporción 16:9, el fondo y el borde del
 
 ## Formulario
 
-El formulario está **sin conectar y con envío deshabilitado**. Se puede revisar su composición, escribir datos y seleccionar un servicio. Las listas de frecuencia y superficie quedan sin opciones hasta confirmar sus valores.
+El formulario envía un POST JSON a `/api/cotizacion`. La función verifica el origen, valida los campos y comprueba el token de Turnstile antes de pedir a Resend que entregue un correo en texto plano a `administracion@hyssopecu.com`. El firewall de Vercel limita esta ruta a 10 solicitudes POST por minuto por IP.
 
-Antes de activar el envío deben confirmarse el servicio, el destinatario, la política de privacidad, las frecuencias y los rangos de superficie. Después:
+1. Crea un widget Turnstile autorizado para el dominio de la página y configura `PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` en Vercel.
+2. Verifica el dominio remitente en Resend. Configura `RESEND_API_KEY` con permiso de envío y `QUOTE_FROM_EMAIL` con la dirección remitente del dominio verificado.
+3. Configura `QUOTE_ORIGIN` con el origen HTTPS exacto de la página, sin barra final. Completa y aprueba el aviso local antes de configurar `PUBLIC_PRIVACY_URL=/privacidad` o la URL aprobada.
+4. Vuelve a desplegar y confirma la recepción de una cotización de prueba en el buzón. Las pruebas locales simulan a Cloudflare y Resend.
 
-1. Completa `frequencyOptions` y `sizeOptions` en `src/data/settings.ts`, como objetos `{ value, label }`.
-2. Añade el enlace real de privacidad en `privacyUrl`.
-3. Copia `.env.example` a `.env` y configura `PUBLIC_QUOTE_ENDPOINT` con el endpoint aprobado.
-4. Configura el destinatario en el servicio o servidor elegido y vuelve a compilar.
-
-El endpoint debe aceptar POST JSON con `name`, `role`, `company`, `email`, `phone`, `service`, `frequency`, `size`, `message` y `consent`. Se interpreta HTTP 2xx como envío correcto y cualquier otro estado como error. Si el servicio elegido requiere otro contrato, adapta `src/scripts/quote-form.ts` al confirmarlo. El endpoint debe permitir el origen del sitio cuando se encuentre en otro dominio. Las claves privadas y la configuración del destinatario deben permanecer en el servicio o servidor; las variables `PUBLIC_` son públicas.
-
-La lógica usa `fetch` sin redirección, validación nativa, estado accesible de envío, éxito y error, bloqueo de solicitudes simultáneas y un límite de espera de 20 segundos. Los campos se bloquean durante la solicitud; si falla, se conservan sus valores y se puede reintentar. Solo se limpia el formulario tras una respuesta correcta. No se ha enviado ninguna solicitud real.
+Consulta `.env.example` para los nombres de las variables. Solo las variables con prefijo `PUBLIC_` se exponen a la compilación del cliente. Los valores privados se guardan en el entorno de la función.
 
 ## Accesibilidad e interacciones
 
@@ -85,7 +81,7 @@ Repositorio del proyecto: [armful0203/Hyssop](https://github.com/armful0203/Hyss
 2. Importa ese repositorio en Vercel.
 3. Selecciona Astro como framework y Node.js 24.x.
 4. Usa `npm ci` para instalar, `npm run build` para compilar y `dist` como carpeta de salida. `vercel.json` ya contiene la configuración de compilación.
-5. Añade `PUBLIC_QUOTE_ENDPOINT` en Vercel solamente cuando la integración esté confirmada. Si cambia una variable pública, vuelve a desplegar.
+5. Configura las variables de cotizaciones según la sección Formulario. Si cambia una variable pública, vuelve a desplegar.
 
 Al ser una compilación estática, no necesita adaptador de Vercel. Véase la [guía oficial de Astro para Vercel](https://docs.astro.build/en/guides/deploy/vercel/).
 
